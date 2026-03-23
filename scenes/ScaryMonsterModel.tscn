@@ -1,0 +1,135 @@
+[gd_scene format=3 uid="uid://bswuj1pnw7x6y"]
+
+[sub_resource type="Gradient" id="Gradient_flesh"]
+colors = PackedColorArray(0.06, 0.0, 0.0, 1, 0.22, 0.03, 0.03, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_veins"]
+noise_type = 2
+frequency = 0.05
+cellular_distance_function = 2
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_flesh_color"]
+width = 256
+height = 256
+noise = SubResource("FastNoiseLite_veins")
+color_ramp = SubResource("Gradient_flesh")
+seamless = true
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_veins"]
+noise = SubResource("FastNoiseLite_veins")
+seamless = true
+as_normal_map = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_flesh"]
+albedo_texture = SubResource("NoiseTexture2D_flesh_color")
+metallic = 0.05
+roughness = 0.1
+normal_enabled = true
+normal_scale = 4.0
+normal_texture = SubResource("NoiseTexture2D_veins")
+emission_enabled = true
+emission = Color(0.25, 0.0, 0.0, 1)
+emission_energy_multiplier = 0.6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_eye"]
+emission_enabled = true
+emission = Color(1, 0.2, 0, 1)
+emission_energy_multiplier = 15.0
+albedo_color = Color(1, 0, 0, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_teeth"]
+albedo_color = Color(0.6, 0.58, 0.5, 1)
+roughness = 0.5
+emission_enabled = true
+emission = Color(0.2, 0.1, 0.05, 1)
+emission_energy_multiplier = 0.3
+
+[node name="ScaryMonsterModel" type="Node3D" unique_id=827374659]
+
+[node name="RedAmbient" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+light_color = Color(1, 0.0, 0.0, 1)
+light_energy = 2.5
+omni_range = 6.0
+
+[node name="Body" type="CSGCombiner3D" parent="." unique_id=994996363]
+material_override = SubResource("StandardMaterial3D_flesh")
+
+[node name="Torso" type="CSGCylinder3D" parent="Body" unique_id=620555966]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
+radius = 0.3
+height = 1.4
+sides = 16
+cone = true
+
+[node name="Neck" type="CSGCylinder3D" parent="Body" unique_id=621971737]
+transform = Transform3D(0.965926, 0.258819, 0, -0.258819, 0.965926, 0, 0, 0, 1, -0.2, 1.9, 0)
+radius = 0.1
+height = 0.6
+
+[node name="Head" type="CSGSphere3D" parent="Body" unique_id=1787811690]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3, 2.2, 0.1)
+radius = 0.25
+radial_segments = 16
+rings = 8
+
+[node name="Jaw" type="CSGBox3D" parent="Body/Head" unique_id=924428749]
+transform = Transform3D(1, 0, 0, 0, 0.965926, 0.258819, 0, -0.258819, 0.965926, 0, -0.15, 0.15)
+operation = 2
+size = Vector3(0.3, 0.15, 0.3)
+
+[node name="RightArmBase" type="CSGSphere3D" parent="Body" unique_id=1204057696]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.35, 1.6, 0)
+radius = 0.15
+
+[node name="RightArm" type="CSGCylinder3D" parent="Body/RightArmBase" unique_id=297352067]
+transform = Transform3D(0.965926, 0.258819, 0, -0.258819, 0.965926, 0, 0, 0, 1, 0.1, -0.6, 0.1)
+radius = 0.08
+height = 1.4
+
+[node name="LeftArmBase" type="CSGSphere3D" parent="Body" unique_id=900424489]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.35, 1.6, 0)
+radius = 0.15
+
+[node name="LeftArm" type="CSGCylinder3D" parent="Body/LeftArmBase" unique_id=461866661]
+transform = Transform3D(0.965926, -0.258819, 0, 0.258819, 0.965926, 0, 0, 0, 1, -0.1, -0.7, 0.2)
+radius = 0.06
+height = 1.6
+
+[node name="Waist" type="CSGSphere3D" parent="Body" unique_id=1008434022]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+radius = 0.25
+
+[node name="RightLeg" type="CSGCylinder3D" parent="Body/Waist" unique_id=1634068368]
+transform = Transform3D(0.965926, -0.12941, -0.224144, 0.258819, 0.482963, 0.836516, 0, -0.866025, 0.5, 0.2, -0.6, -0.2)
+radius = 0.08
+height = 1.6
+
+[node name="LeftLeg" type="CSGCylinder3D" parent="Body/Waist" unique_id=1819662904]
+transform = Transform3D(0.965926, 0.12941, -0.224144, -0.258819, 0.482963, -0.836516, 0, 0.866025, 0.5, -0.2, -0.5, 0.2)
+radius = 0.08
+height = 1.4
+
+[node name="EyeLeft" type="CSGSphere3D" parent="." unique_id=382989196]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.38, 2.25, 0.3)
+radius = 0.03
+radial_segments = 8
+rings = 4
+material = SubResource("StandardMaterial3D_eye")
+
+[node name="EyeRight" type="CSGSphere3D" parent="." unique_id=949340357]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.22, 2.25, 0.3)
+radius = 0.03
+radial_segments = 8
+rings = 4
+material = SubResource("StandardMaterial3D_eye")
+
+[node name="TeethTop" type="CSGBox3D" parent="." unique_id=505227285]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3, 2.1, 0.3)
+size = Vector3(0.2, 0.05, 0.05)
+material = SubResource("StandardMaterial3D_teeth")
+
+[node name="TeethBottom" type="CSGBox3D" parent="." unique_id=2027045418]
+transform = Transform3D(0.9997314, -0.022936406, 0.003317807, 0.0115821455, 0.37048385, -0.9287668, 0.02007337, 0.9285557, 0.37064987, -0.3, 1.9963968, 0.14368814)
+size = Vector3(0.18, 0.05, 0.05)
+material = SubResource("StandardMaterial3D_teeth")

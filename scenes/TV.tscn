@@ -1,0 +1,71 @@
+[gd_scene format=3 uid="uid://c1v2u3w4x5y6"]
+
+[ext_resource type="Script" uid="uid://cjeu7rrg67ve2" path="res://scripts/Interactable.gd" id="1"]
+
+[sub_resource type="BoxMesh" id="1"]
+size = Vector3(3, 2, 1.5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_body"]
+albedo_color = Color(0.12, 0.12, 0.12, 1)
+metallic = 0.5
+roughness = 0.3
+
+[sub_resource type="BoxMesh" id="2"]
+size = Vector3(2.6, 1.6, 0.1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_noise"]
+noise_type = 0
+frequency = 0.5
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_static"]
+width = 256
+height = 256
+noise = SubResource("FastNoiseLite_noise")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_screen"]
+albedo_texture = SubResource("NoiseTexture2D_static")
+emission_enabled = true
+emission_energy_multiplier = 0.0
+
+[sub_resource type="BoxShape3D" id="3"]
+size = Vector3(3, 2.5, 1.5)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_antenna"]
+top_radius = 0.02
+bottom_radius = 0.05
+height = 1.5
+
+[node name="TV" type="StaticBody3D" unique_id=1375625232]
+script = ExtResource("1")
+
+[node name="Body" type="MeshInstance3D" parent="." unique_id=1133178884]
+mesh = SubResource("1")
+surface_material_override/0 = SubResource("StandardMaterial3D_body")
+
+[node name="Screen" type="MeshInstance3D" parent="." unique_id=919912972]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.76)
+mesh = SubResource("2")
+surface_material_override/0 = SubResource("StandardMaterial3D_screen")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1451006399]
+shape = SubResource("3")
+
+[node name="Light" type="OmniLight3D" parent="." unique_id=587495265]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.5)
+light_energy = 0.0
+omni_range = 10.0
+
+[node name="AntennaLeft" type="MeshInstance3D" parent="." unique_id=933621368]
+transform = Transform3D(0.866025, -0.5, 0, 0.5, 0.866025, 0, 0, 0, 1, -0.5, 1.5, 0)
+mesh = SubResource("CylinderMesh_antenna")
+surface_material_override/0 = SubResource("StandardMaterial3D_body")
+
+[node name="AntennaRight" type="MeshInstance3D" parent="." unique_id=354470447]
+transform = Transform3D(0.866025, 0.5, 0, -0.5, 0.866025, 0, 0, 0, 1, 0.5, 1.5, 0)
+mesh = SubResource("CylinderMesh_antenna")
+surface_material_override/0 = SubResource("StandardMaterial3D_body")
+
+[node name="Stand" type="MeshInstance3D" parent="." unique_id=1585758901]
+transform = Transform3D(0.5, 0, 0, 0, 0.2, 0, 0, 0, 0.5, 0, -1.2, 0)
+mesh = SubResource("1")
+surface_material_override/0 = SubResource("StandardMaterial3D_body")

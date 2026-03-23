@@ -1,0 +1,75 @@
+[gd_scene load_steps=10 format=3]
+
+[ext_resource type="Texture2D" uid="uid://dap4225ta720g" path="res://texture/513f5f929c9a33cf7393da8ba7d07936.jpg" id="1"]
+[ext_resource type="Texture2D" path="res://texture/realistic/mattress.jpg" id="2"]
+[ext_resource type="Texture2D" path="res://texture/realistic/pillow.jpg" id="3"]
+
+[sub_resource type="StandardMaterial3D" id="1"]
+albedo_color = Color(0.08, 0.08, 0.08, 1)
+roughness = 0.15
+metallic = 0.85
+metallic_specular = 0.6
+
+[sub_resource type="FastNoiseLite" id="2"]
+frequency = 0.05
+fractal_type = 1
+fractal_octaves = 4
+
+[sub_resource type="NoiseTexture2D" id="3"]
+width = 1024
+height = 1024
+seamless = true
+as_normal_map = true
+noise = SubResource("2")
+
+[sub_resource type="StandardMaterial3D" id="4"]
+albedo_texture = ExtResource("2")
+roughness = 0.75
+normal_enabled = true
+normal_scale = 1.0
+normal_texture = SubResource("3")
+uv1_scale = Vector3(1, 1, 1)
+uv1_triplanar = true
+uv1_world_triplanar = true
+
+[sub_resource type="StandardMaterial3D" id="5"]
+albedo_texture = ExtResource("3")
+roughness = 0.85
+normal_enabled = true
+normal_scale = 0.6
+normal_texture = SubResource("3")
+uv1_scale = Vector3(1, 1, 1)
+uv1_triplanar = true
+uv1_world_triplanar = true
+
+[node name="Bed" type="Node3D"]
+
+[node name="Frame" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
+use_collision = true
+size = Vector3(4.5, 0.8, 5.5)
+material = SubResource("1")
+
+[node name="Mattress" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0, 0.1)
+use_collision = true
+size = Vector3(4.2, 1.0, 5.2)
+material = SubResource("4")
+
+[node name="PillowLeft" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.0, 1.6, -2.1)
+use_collision = true
+size = Vector3(1.8, 0.3, 1.0)
+material = SubResource("5")
+
+[node name="PillowRight" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.0, 1.6, -2.1)
+use_collision = true
+size = Vector3(1.8, 0.3, 1.0)
+material = SubResource("5")
+
+[node name="Headboard" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, -2.7)
+use_collision = true
+size = Vector3(4.5, 3.0, 0.15)
+material = SubResource("1")

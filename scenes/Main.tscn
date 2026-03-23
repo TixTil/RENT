@@ -1,0 +1,393 @@
+[gd_scene format=3 uid="uid://de2vko6a04mxn"]
+
+[ext_resource type="Script" path="res://scripts/RentGameManager.gd" id="1"]
+[ext_resource type="PackedScene" uid="uid://c7k8w1q2m5l" path="res://scenes/Room.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/Room2.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://scenes/Player.tscn" id="4"]
+[ext_resource type="Shader" uid="uid://pwfdmms8xjef" path="res://shaders/post_process.gdshader" id="5"]
+[ext_resource type="PackedScene" uid="uid://bswuj1pnw7x6y" path="res://scenes/ScaryMonsterModel.tscn" id="Monster_Scene"]
+[ext_resource type="PackedScene" uid="uid://smon000002" path="res://scenes/ScaryMonsterModel2.tscn" id="Spider_Scene"]
+[ext_resource type="PackedScene" uid="uid://smon000004" path="res://scenes/ScaryMonsterModel3.tscn" id="TV_Monster_Scene"]
+[ext_resource type="PackedScene" uid="uid://vfb25c6wj8jh" path="res://scenes/ScarySmilingMonster.tscn" id="Fuse_Monster_Scene"]
+[ext_resource type="AudioStream" uid="uid://scream0001" path="res://sound/скример.mp3" id="Scream_Audio"]
+[ext_resource type="PackedScene" path="res://scenes/GameOS.tscn" id="GameOS_Scene"]
+
+[sub_resource type="Environment" id="Environment_1"]
+background_mode = 1
+background_color = Color(0.015, 0.015, 0.015, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.1, 0.1, 0.12, 1)
+ambient_light_energy = 0.2
+tonemap_mode = 3
+ssr_enabled = true
+ssr_max_steps = 128
+ssao_enabled = true
+ssil_enabled = true
+sdfgi_enabled = true
+sdfgi_use_occlusion = true
+glow_enabled = true
+glow_intensity = 0.5
+glow_bloom = 0.1
+fog_enabled = false
+volumetric_fog_enabled = false
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_1"]
+shader = ExtResource("5")
+shader_parameter/vignette_intensity = 0.4
+shader_parameter/vignette_opacity = 0.5
+shader_parameter/noise_amount = 0.05
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bulb_glass"]
+transparency = 1
+albedo_color = Color(0.9, 0.9, 1, 0.1)
+roughness = 0.05
+metallic = 0.1
+refraction_enabled = true
+refraction_scale = 0.05
+
+[sub_resource type="SphereMesh" id="SphereMesh_bulb"]
+radius = 0.3
+height = 0.6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_filament"]
+albedo_color = Color(1, 0.8, 0.5, 1)
+emission_enabled = true
+emission = Color(1, 0.7, 0.3, 1)
+emission_energy_multiplier = 10.0
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_filament"]
+top_radius = 0.01
+bottom_radius = 0.01
+height = 0.2
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bulb_base"]
+albedo_color = Color(0.2, 0.2, 0.2, 1)
+metallic = 1.0
+roughness = 0.2
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_bulb_base"]
+top_radius = 0.15
+bottom_radius = 0.15
+height = 0.2
+
+[node name="Main" type="Node3D" unique_id=1642989519]
+script = ExtResource("1")
+monster_scene = ExtResource("Monster_Scene")
+spider_scene = ExtResource("Spider_Scene")
+tv_monster_scene = ExtResource("TV_Monster_Scene")
+fuse_monster_scene = ExtResource("Fuse_Monster_Scene")
+jumpscare_sfx = ExtResource("Scream_Audio")
+
+[node name="GameOS" parent="." instance=ExtResource("GameOS_Scene")]
+visible = false
+
+[node name="Room" parent="." unique_id=1885381547 instance=ExtResource("2")]
+
+[node name="DigitalClock" type="Node3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.04, 4.5, -9.0)
+
+[node name="Body" type="CSGBox3D" parent="Room/DigitalClock"]
+size = Vector3(1.2, 0.4, 0.3)
+material = SubResource("StandardMaterial3D_bulb_base")
+
+[node name="Screen" type="CSGBox3D" parent="Room/DigitalClock"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.16)
+size = Vector3(1.1, 0.3, 0.02)
+material = SubResource("StandardMaterial3D_bulb_base")
+
+[node name="DigitalClockLabel" type="Label3D" parent="Room/DigitalClock"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.18)
+pixel_size = 0.005
+text = "12:00 AM"
+font_size = 48
+outline_size = 12
+modulate = Color(1, 0, 0, 1)
+emission_enabled = true
+
+[node name="MinuteCover" type="CSGBox3D" parent="Room/DigitalClock"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.25, 0, 0.3)
+size = Vector3(0.6, 0.35, 0.25)
+material = SubResource("StandardMaterial3D_bulb_base")
+
+[node name="Room2" parent="." unique_id=994951287 instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 0, 0)
+
+[node name="Player" parent="." unique_id=609937861 instance=ExtResource("4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1074043658]
+environment = SubResource("Environment_1")
+
+[node name="RoomLight" type="OmniLight3D" parent="." unique_id=1751028455]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 9, 0)
+light_color = Color(1, 0.87, 0.62, 1)
+light_energy = 2.0
+shadow_enabled = true
+omni_range = 30.0
+
+[node name="RTXBulb" type="Node3D" parent="RoomLight"]
+
+[node name="Base" type="MeshInstance3D" parent="RoomLight/RTXBulb"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
+mesh = SubResource("CylinderMesh_bulb_base")
+surface_material_override/0 = SubResource("StandardMaterial3D_bulb_base")
+
+[node name="Glass" type="MeshInstance3D" parent="RoomLight/RTXBulb"]
+mesh = SubResource("SphereMesh_bulb")
+surface_material_override/0 = SubResource("StandardMaterial3D_bulb_glass")
+
+[node name="Filament" type="MeshInstance3D" parent="RoomLight/RTXBulb"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
+mesh = SubResource("CylinderMesh_filament")
+surface_material_override/0 = SubResource("StandardMaterial3D_filament")
+
+[node name="SecondaryLight" type="OmniLight3D" parent="." unique_id=1855694941]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 4, -6)
+light_color = Color(0.2, 0.2, 0.25, 1)
+light_energy = 0.1
+omni_range = 10.0
+
+[node name="NoteHighlight" type="SpotLight3D" parent="." unique_id=990099]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, 1, 0, -1, -4.37114e-08, -7.85, 6, -8)
+visible = false
+light_color = Color(1, 1, 0.8, 1)
+light_energy = 4.0
+spot_range = 10.0
+spot_angle = 20.0
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1597758278]
+
+[node name="HUD" type="Control" parent="CanvasLayer" unique_id=1100267990]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="ClockLabel" type="RichTextLabel" parent="CanvasLayer/HUD" unique_id=2111299186]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -100.0
+offset_top = 20.0
+offset_right = 100.0
+offset_bottom = 80.0
+grow_horizontal = 2
+theme_override_font_sizes/normal_font_size = 40
+bbcode_enabled = true
+text = "[center][color=red]00:00[/color][/center]"
+scroll_active = false
+
+[node name="PostProcess" type="ColorRect" parent="CanvasLayer" unique_id=133483553]
+material = SubResource("ShaderMaterial_1")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Blackout" type="ColorRect" parent="CanvasLayer" unique_id=1499357707]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0)
+
+[node name="Label" type="Label" parent="CanvasLayer/Blackout" unique_id=972984346]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -100.0
+offset_top = -20.0
+offset_right = 100.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Вы прячетесь в шкафу..."
+horizontal_alignment = 1
+
+[node name="NoteUI" type="Control" parent="CanvasLayer" unique_id=629575538]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="BG" type="ColorRect" parent="CanvasLayer/NoteUI"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.862745)
+
+[node name="PaperShadow" type="ColorRect" parent="CanvasLayer/NoteUI"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -245.0
+offset_top = -345.0
+offset_right = 255.0
+offset_bottom = 355.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.392157)
+
+[node name="PaperBase" type="ColorRect" parent="CanvasLayer/NoteUI"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -250.0
+offset_top = -350.0
+offset_right = 250.0
+offset_bottom = 350.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.941176, 0.941176, 0.941176, 1)
+
+[node name="RichTextLabel" type="RichTextLabel" parent="CanvasLayer/NoteUI/PaperBase" unique_id=1289182]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 40.0
+offset_top = 40.0
+offset_right = -40.0
+offset_bottom = -40.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/default_color = Color(0.12549, 0.12549, 0.12549, 1)
+theme_override_font_sizes/normal_font_size = 18
+theme_override_font_sizes/bold_font_size = 20
+theme_override_font_sizes/italics_font_size = 17
+bbcode_enabled = true
+text = "Жилец,
+
+Я подготовил список правил. Если хочешь дожить до рассвета — соблюдай их неукоснительно.
+
+[b]ПРАВИЛА ПРОЖИВАНИЯ:[/b]
+
+1. [i]ТЕЛЕВИЗОР[/i]: Если он включился сам — [b]немедленно прячься в шкаф[/b]. Не пытайся его выключить.
+2. [i]ОКНО[/i]: Если услышишь стук — [b]не оборачивайся[/b]. Тварь ждет, когда ты посмотришь ей в глаза.
+3. [i]СВЕТ[/i]: Если выбило пробки — [b]найди щиток[/b] и верни питание. В темноте они видят тебя лучше.
+4. [i]ДВЕРЬ[/i]: Что бы ты ни слышал — не открывай её до 6 утра.
+5. [i]ПАУК[/i]: Если услышишь шипение сверху — [b]смотри прямо на него[/b], пока он не уйдет. Он боится чужого взгляда.
+ 
+[b]Держись до 06:00.[/b]
+
+[right][i]Джилл[/i][/right]"
+scroll_active = false
+
+[node name="Hint" type="Label" parent="CanvasLayer/NoteUI"]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -200.0
+offset_top = -60.0
+offset_right = 200.0
+offset_bottom = -37.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.627451, 0.627451, 0.627451, 1)
+text = "Нажми ЛКМ, чтобы закрыть"
+horizontal_alignment = 1
+
+[node name="GameOver" type="Control" parent="CanvasLayer" unique_id=2071091352]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer/GameOver" unique_id=704923140]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.8)
+
+[node name="Label" type="Label" parent="CanvasLayer/GameOver" unique_id=1222298362]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -200.0
+offset_top = -50.0
+offset_right = 200.0
+offset_bottom = 50.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 0, 0, 1)
+theme_override_font_sizes/font_size = 64
+text = "ВАС НАШЛИ"
+horizontal_alignment = 1
+
+[node name="WinScreen" type="Control" parent="CanvasLayer" unique_id=304152732]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer/WinScreen" unique_id=1391381165]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.2, 0.15, 0.1, 0.9)
+
+[node name="Label" type="Label" parent="CanvasLayer/WinScreen" unique_id=926591950]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -300.0
+offset_top = -50.0
+offset_right = 300.0
+offset_bottom = 50.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 0.8, 0, 1)
+theme_override_font_sizes/font_size = 64
+text = "ВЫ ДОЖИЛИ ДО УТРА"
+horizontal_alignment = 1
+
+[node name="Ambience" type="AudioStreamPlayer" parent="." unique_id=135628747]
+autoplay = true
+
+[node name="SFX" type="AudioStreamPlayer" parent="." unique_id=1042637840]

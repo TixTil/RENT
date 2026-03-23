@@ -1,0 +1,134 @@
+[gd_scene load_steps=12 format=3]
+
+[ext_resource type="Texture2D" uid="uid://b8x8k8k8k8k8" path="res://texture/realistic/wood_desk.jpg" id="1"]
+[ext_resource type="Script" path="res://scripts/PC.gd" id="2"]
+
+[sub_resource type="FastNoiseLite" id="Noise_Wood"]
+noise_type = 3
+frequency = 0.02
+fractal_type = 2
+fractal_octaves = 3
+
+[sub_resource type="NoiseTexture2D" id="Normal_Wood"]
+width = 512
+height = 512
+seamless = true
+as_normal_map = true
+bump_strength = 2.0
+noise = SubResource("Noise_Wood")
+
+[sub_resource type="StandardMaterial3D" id="Material_Wood"]
+albedo_texture = ExtResource("1")
+roughness = 0.4
+metallic = 0.1
+normal_enabled = true
+normal_scale = 0.5
+normal_texture = SubResource("Normal_Wood")
+uv1_scale = Vector3(0.5, 0.5, 0.5)
+uv1_triplanar = true
+uv1_world_triplanar = true
+
+[sub_resource type="StandardMaterial3D" id="2"]
+albedo_color = Color(0.08, 0.08, 0.08, 1)
+roughness = 0.1
+metallic = 1.0
+metallic_specular = 0.8
+
+[sub_resource type="StandardMaterial3D" id="3"]
+albedo_color = Color(0, 1, 0.5, 1)
+emission_enabled = true
+emission = Color(0, 1, 0.4, 1)
+emission_energy_multiplier = 6.0
+
+[sub_resource type="StandardMaterial3D" id="4"]
+albedo_color = Color(0.05, 0.05, 0.1, 1)
+emission_enabled = true
+emission = Color(0.1, 0.2, 0.5, 1)
+emission_energy_multiplier = 0.0
+roughness = 0.02
+metallic = 0.4
+metallic_specular = 1.0
+
+[sub_resource type="StandardMaterial3D" id="5"]
+albedo_color = Color(0.01, 0.01, 0.01, 1)
+roughness = 0.1
+
+[sub_resource type="BoxShape3D" id="BoxShapePC"]
+size = Vector3(0.8, 1.2, 1.4)
+
+[node name="DeskSetup" type="Node3D"]
+
+[node name="TableTop" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.1, 0)
+use_collision = true
+size = Vector3(6, 0.2, 3)
+material = SubResource("Material_Wood")
+
+[node name="Leg1" type="CSGBox3D" parent="TableTop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.8, -1.05, 1.3)
+use_collision = true
+size = Vector3(0.3, 2.1, 0.3)
+material = SubResource("Material_Wood")
+
+[node name="Leg2" type="CSGBox3D" parent="TableTop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.8, -1.05, 1.3)
+use_collision = true
+size = Vector3(0.3, 2.1, 0.3)
+material = SubResource("Material_Wood")
+
+[node name="Leg3" type="CSGBox3D" parent="TableTop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.8, -1.05, -1.3)
+use_collision = true
+size = Vector3(0.3, 2.1, 0.3)
+material = SubResource("Material_Wood")
+
+[node name="Leg4" type="CSGBox3D" parent="TableTop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.8, -1.05, -1.3)
+use_collision = true
+size = Vector3(0.3, 2.1, 0.3)
+material = SubResource("Material_Wood")
+
+[node name="Monitor" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.9, -0.8)
+use_collision = true
+size = Vector3(2.5, 1.3, 0.1)
+material = SubResource("5")
+
+[node name="Screen" type="CSGBox3D" parent="Monitor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.051)
+size = Vector3(2.3, 1.1, 0.01)
+material = SubResource("4")
+
+[node name="MonitorStand" type="CSGBox3D" parent="Monitor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.7, 0.3)
+use_collision = true
+size = Vector3(0.4, 0.2, 0.5)
+material = SubResource("2")
+
+[node name="PC_Case" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.2, 2.7, -0.5)
+script = ExtResource("2")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PC_Case"]
+shape = SubResource("BoxShapePC")
+
+[node name="Model" type="CSGBox3D" parent="PC_Case"]
+size = Vector3(0.8, 1.2, 1.4)
+material = SubResource("2")
+
+[node name="RGB_Strip" type="CSGBox3D" parent="PC_Case/Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.401, 0, 0)
+size = Vector3(0.015, 1.0, 1.2)
+material = SubResource("3")
+
+[node name="Keyboard" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.25, 0.7)
+use_collision = true
+size = Vector3(1.5, 0.1, 0.5)
+material = SubResource("2")
+
+[node name="Mouse" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2, 2.25, 0.7)
+use_collision = true
+size = Vector3(0.2, 0.1, 0.3)
+material = SubResource("2")

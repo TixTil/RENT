@@ -1,0 +1,18 @@
+# Godot-specific ignores
+.godot/
+*.translation
+*.import
+export/
+
+# System specific
+.DS_Store
+Thumbs.db
+
+# Mono specific
+.mono/
+data_*/
+mono_crash.*.json
+
+# Tool specific
+py_error.txt
+build_monster2.py

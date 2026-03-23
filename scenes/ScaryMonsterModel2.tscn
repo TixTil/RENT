@@ -1,0 +1,114 @@
+[gd_scene format=3 uid="uid://smon000002"]
+
+[sub_resource type="Gradient" id="Gradient_flesh"]
+offsets = PackedFloat32Array(0, 0.5, 1)
+colors = PackedColorArray(0.04, 0.0, 0.0, 1, 0.15, 0.02, 0.02, 1, 0.28, 0.06, 0.06, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_veins"]
+noise_type = 2
+frequency = 0.06
+cellular_distance_function = 2
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_flesh_color"]
+width = 256
+height = 256
+noise = SubResource("FastNoiseLite_veins")
+color_ramp = SubResource("Gradient_flesh")
+seamless = true
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_veins"]
+noise = SubResource("FastNoiseLite_veins")
+seamless = true
+as_normal_map = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_flesh"]
+albedo_texture = SubResource("NoiseTexture2D_flesh_color")
+metallic = 0.05
+roughness = 0.1
+normal_enabled = true
+normal_scale = 5.0
+normal_texture = SubResource("NoiseTexture2D_veins")
+emission_enabled = true
+emission = Color(0.2, 0, 0, 1)
+emission_energy_multiplier = 0.5
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_eye_glow"]
+albedo_color = Color(1, 0, 0, 1)
+emission_enabled = true
+emission = Color(1, 0, 0, 1)
+emission_energy_multiplier = 15.0
+
+[node name="ScaryMonsterCrawler" type="Node3D" unique_id=1244267968]
+transform = Transform3D(1.5, 0, 0, 0, -1.5, 1.31134e-07, 0, -1.31134e-07, -1.5, 0, 0, 0)
+
+[node name="RedAmbient" type="OmniLight3D" parent="."]
+transform = Transform3D(0.666667, 0, 0, 0, -0.666667, -5.82867e-08, 0, 5.82867e-08, -0.666667, 0, 1.5, 1)
+light_color = Color(1, 0, 0, 1)
+light_energy = 2.0
+omni_range = 5.0
+
+[node name="Body" type="CSGCombiner3D" parent="." unique_id=1998925764]
+material_override = SubResource("StandardMaterial3D_flesh")
+
+[node name="MainSac" type="CSGSphere3D" parent="Body" unique_id=1183673741]
+transform = Transform3D(1.5, 0, 0, 0, 0.8, 0, 0, 0, 1, 0, 0.5, 0.28218615)
+radial_segments = 16
+rings = 8
+
+[node name="Thorax" type="CSGSphere3D" parent="Body" unique_id=1090479752]
+transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, 0, 0.6, 1)
+radius = 0.4
+radial_segments = 16
+rings = 8
+
+[node name="Leg1" type="CSGCylinder3D" parent="Body" unique_id=1912558689]
+transform = Transform3D(0.173648, -0.984808, 0, 0.984808, 0.173648, 0, 0, 0, 1, 0.8, 0.5, 0.48218614)
+radius = 0.05
+height = 1.5
+
+[node name="Leg2" type="CSGCylinder3D" parent="Body" unique_id=398198070]
+transform = Transform3D(-0.173648, 0.984808, 0, 0.984808, 0.173648, 0, 0, 0, 1, -0.8, 0.5, 0.48218614)
+radius = 0.05
+height = 1.5
+
+[node name="Leg3" type="CSGCylinder3D" parent="Body" unique_id=1015563415]
+transform = Transform3D(0.173648, -0.984808, 0, 0.984808, 0.173648, 0, 0, 0, 1, 0.8, 0.5, 1)
+radius = 0.05
+height = 1.5
+
+[node name="Leg4" type="CSGCylinder3D" parent="Body" unique_id=484792027]
+transform = Transform3D(-0.173648, 0.984808, 0, 0.984808, 0.173648, 0, 0, 0, 1, -0.8, 0.5, 1)
+radius = 0.05
+height = 1.5
+
+[node name="Head" type="CSGSphere3D" parent="Body" unique_id=193790351]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.2, 0, 0.8, 1.6)
+radius = 0.25
+
+[node name="JawLeft" type="CSGCylinder3D" parent="Body/Head" unique_id=43299179]
+transform = Transform3D(0.866025, 0, -0.5, 0, 1, 0, 0.5, 0, 0.866025, -0.2, -0.1, 0.2)
+radius = 0.03
+height = 0.4
+
+[node name="JawRight" type="CSGCylinder3D" parent="Body/Head" unique_id=2084500433]
+transform = Transform3D(0.866025, 0, 0.5, 0, 1, 0, -0.5, 0, 0.866025, 0.2, -0.1, 0.2)
+radius = 0.03
+height = 0.4
+
+[node name="Eyes" type="Node3D" parent="." unique_id=1341722737]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 1.6)
+
+[node name="Eye1" type="CSGSphere3D" parent="Eyes" unique_id=1892513013]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.15, 0.1, 0.2)
+radius = 0.03
+material = SubResource("StandardMaterial3D_eye_glow")
+
+[node name="Eye2" type="CSGSphere3D" parent="Eyes" unique_id=1063950741]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.15, 0.1, 0.2)
+radius = 0.03
+material = SubResource("StandardMaterial3D_eye_glow")
+
+[node name="Eye3" type="CSGSphere3D" parent="Eyes" unique_id=26765257]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0.15)
+radius = 0.02
+material = SubResource("StandardMaterial3D_eye_glow")

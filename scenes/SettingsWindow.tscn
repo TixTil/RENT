@@ -1,0 +1,107 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/SettingsWindow.gd" id="1"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_Settings"]
+bg_color = Color(0.15, 0.15, 0.2, 0.95)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.4, 0.4, 1, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[node name="SettingsWindow" type="Control"]
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -200.0
+offset_top = -150.0
+offset_right = 200.0
+offset_bottom = 150.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1")
+
+[node name="Panel" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBox_Settings")
+
+[node name="Label" type="Label" parent="Panel"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -50.0
+offset_top = 10.0
+offset_right = 50.0
+offset_bottom = 33.0
+grow_horizontal = 2
+text = "НАСТРОЙКИ"
+
+[node name="VBox" type="VBoxContainer" parent="Panel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = 50.0
+offset_right = -20.0
+offset_bottom = -20.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 10
+
+[node name="Label" type="Label" parent="Panel/VBox"]
+layout_mode = 2
+text = "Выбор обоев:"
+
+[node name="WP1" type="Button" parent="Panel/VBox"]
+layout_mode = 2
+text = "Космос"
+
+[node name="WP2" type="Button" parent="Panel/VBox"]
+layout_mode = 2
+text = "Лес"
+
+[node name="WP3" type="Button" parent="Panel/VBox"]
+layout_mode = 2
+text = "Пиксель-арт"
+
+[node name="WP4" type="Button" parent="Panel/VBox"]
+layout_mode = 2
+text = "Вид из комнаты"
+
+[node name="WP5" type="Button" parent="Panel/VBox"]
+layout_mode = 2
+text = "Миньоны (Торт)"
+
+[node name="Close" type="Button" parent="Panel"]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -30.0
+offset_top = 5.0
+offset_right = -5.0
+offset_bottom = 30.0
+grow_horizontal = 0
+text = "X"
+
+[connection signal="pressed" from="Panel/VBox/WP1" to="." method="_on_wp1_pressed"]
+[connection signal="pressed" from="Panel/VBox/WP2" to="." method="_on_wp2_pressed"]
+[connection signal="pressed" from="Panel/VBox/WP3" to="." method="_on_wp3_pressed"]
+[connection signal="pressed" from="Panel/VBox/WP4" to="." method="_on_wp4_pressed"]
+[connection signal="pressed" from="Panel/VBox/WP5" to="." method="_on_wp5_pressed"]
+[connection signal="pressed" from="Panel/Close" to="." method="_on_close_pressed"]

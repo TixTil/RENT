@@ -1,0 +1,152 @@
+[gd_scene format=3 uid="uid://vfb25c6wj8jh"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_void"]
+shading_mode = 0
+albedo_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_eye_white"]
+shading_mode = 0
+albedo_color = Color(0.9, 0.9, 0.9, 1)
+emission_enabled = true
+emission = Color(1, 1, 1, 1)
+emission_energy_multiplier = 3.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_eye_pupil"]
+shading_mode = 0
+albedo_color = Color(0, 0, 0, 1)
+emission_enabled = true
+emission = Color(0, 0, 0, 1)
+emission_energy_multiplier = 0.0
+
+[sub_resource type="Gradient" id="Gradient_teeth"]
+offsets = PackedFloat32Array(0, 0.4, 0.6, 1)
+colors = PackedColorArray(0, 0, 0, 1, 0.8, 0.8, 0.8, 1, 1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_teeth"]
+noise_type = 2
+frequency = 0.5
+cellular_distance_function = 1
+cellular_return_type = 0
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_teeth"]
+height = 64
+noise = SubResource("FastNoiseLite_teeth")
+color_ramp = SubResource("Gradient_teeth")
+seamless = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_teeth"]
+albedo_color = Color(0.9, 0.9, 0.9, 1)
+albedo_texture = SubResource("NoiseTexture2D_teeth")
+emission_enabled = true
+emission = Color(0.5, 0.5, 0.5, 1)
+emission_energy_multiplier = 2.5
+emission_texture = SubResource("NoiseTexture2D_teeth")
+uv1_scale = Vector3(10, 1, 1)
+
+[node name="ScarySmilingMonster" type="Node3D" unique_id=597480468]
+
+[node name="TeethGlow" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0, 1.2)
+light_color = Color(1, 1, 1, 1)
+light_energy = 2.0
+omni_range = 3.0
+
+[node name="Body" type="CSGCylinder3D" parent="." unique_id=1507633129]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+radius = 1.5
+height = 4.0
+sides = 32
+cone = true
+material = SubResource("StandardMaterial3D_void")
+
+[node name="Head" type="CSGSphere3D" parent="." unique_id=1698052751]
+transform = Transform3D(1, 0, 0, 0, 1.3, 0, 0, 0, 1, 0, 1.8, 0.2)
+radius = 1.2
+radial_segments = 32
+rings = 16
+material = SubResource("StandardMaterial3D_void")
+
+[node name="EyeTopL" type="CSGSphere3D" parent="Head" unique_id=281428879]
+transform = Transform3D(1, 0, 0, 0, 0.5, 0, 0, 0, 0.2, -0.4, 0.5, 1.15)
+radius = 0.15
+radial_segments = 16
+rings = 8
+material = SubResource("StandardMaterial3D_eye_white")
+
+[node name="Pupil" type="CSGSphere3D" parent="Head/EyeTopL" unique_id=129733650]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.12)
+radius = 0.05
+material = SubResource("StandardMaterial3D_eye_pupil")
+
+[node name="EyeTopM" type="CSGSphere3D" parent="Head" unique_id=1391816186]
+transform = Transform3D(1, 0, 0, 0, 0.6, 0, 0, 0, 0.2, 0, 0.52, 1.2)
+radius = 0.18
+radial_segments = 16
+rings = 8
+material = SubResource("StandardMaterial3D_eye_white")
+
+[node name="Pupil2" type="CSGSphere3D" parent="Head/EyeTopM" unique_id=1125977358]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.12)
+radius = 0.06
+material = SubResource("StandardMaterial3D_eye_pupil")
+
+[node name="EyeTopR" type="CSGSphere3D" parent="Head" unique_id=1908057651]
+transform = Transform3D(1, 0, 0, 0, 0.5, 0, 0, 0, 0.2, 0.4, 0.5, 1.15)
+radius = 0.15
+radial_segments = 16
+rings = 8
+material = SubResource("StandardMaterial3D_eye_white")
+
+[node name="Pupil3" type="CSGSphere3D" parent="Head/EyeTopR" unique_id=2050840629]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.12)
+radius = 0.05
+material = SubResource("StandardMaterial3D_eye_pupil")
+
+[node name="OuterSmile" type="CSGCombiner3D" parent="Head" unique_id=1624284552]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 1.15)
+material_override = SubResource("StandardMaterial3D_teeth")
+
+[node name="Ring" type="CSGTorus3D" parent="Head/OuterSmile" unique_id=428932305]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 0, 0)
+inner_radius = 0.8
+sides = 32
+ring_sides = 12
+
+[node name="CutBox" type="CSGBox3D" parent="Head/OuterSmile" unique_id=239365909]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+operation = 2
+size = Vector3(2.5, 1.2, 2)
+
+[node name="InnerMouthVoid" type="CSGSphere3D" parent="Head" unique_id=869128913]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.2, 1.1)
+radius = 0.75
+radial_segments = 32
+rings = 16
+material = SubResource("StandardMaterial3D_void")
+
+[node name="EyeInner" type="CSGSphere3D" parent="Head" unique_id=215976886]
+transform = Transform3D(1, 0, 0, 0, 0.5, 0, 0, 0, 0.2, 0, -0.2, 1.05)
+radius = 0.25
+radial_segments = 16
+rings = 8
+material = SubResource("StandardMaterial3D_eye_white")
+
+[node name="PupilInner" type="CSGSphere3D" parent="Head/EyeInner" unique_id=1776444910]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.12)
+radius = 0.08
+material = SubResource("StandardMaterial3D_eye_pupil")
+
+[node name="InnerSmile" type="CSGCombiner3D" parent="Head" unique_id=1619864977]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.4, 1.1)
+material_override = SubResource("StandardMaterial3D_teeth")
+
+[node name="Ring" type="CSGTorus3D" parent="Head/InnerSmile" unique_id=805571646]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 0, 0)
+outer_radius = 0.6
+sides = 32
+ring_sides = 12
+
+[node name="CutBox" type="CSGBox3D" parent="Head/InnerSmile" unique_id=396662201]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 0)
+operation = 2
+size = Vector3(1.5, 0.6, 2)

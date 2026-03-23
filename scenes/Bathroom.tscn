@@ -1,0 +1,95 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Texture2D" uid="uid://qdi83dopq18s" path="res://texture/i (3).webp" id="1_floor"]
+[ext_resource type="Texture2D" uid="uid://dap4225ta720g" path="res://texture/513f5f929c9a33cf7393da8ba7d07936.jpg" id="2_wall"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_floor"]
+albedo_texture = ExtResource("1_floor")
+uv1_scale = Vector3(0.1, 0.1, 0.1)
+uv1_triplanar = true
+uv1_world_triplanar = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wall"]
+albedo_texture = ExtResource("2_wall")
+uv1_scale = Vector3(0.1, 0.1, 0.1)
+uv1_triplanar = true
+uv1_world_triplanar = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_porcelain"]
+albedo_color = Color(0.9, 0.9, 0.95, 1)
+roughness = 0.2
+
+[node name="Bathroom" type="Node3D"]
+
+[node name="Floor" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+use_collision = true
+size = Vector3(20, 1, 20)
+material = SubResource("StandardMaterial3D_floor")
+
+[node name="Ceiling" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10.5, 0)
+use_collision = true
+size = Vector3(20, 1, 20)
+material = SubResource("StandardMaterial3D_wall")
+
+[node name="WallRight" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 5, 0)
+use_collision = true
+size = Vector3(1, 10, 20)
+material = SubResource("StandardMaterial3D_wall")
+
+[node name="DoorwayRight" type="CSGBox3D" parent="WallRight"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -3.75, 0)
+operation = 2
+size = Vector3(3, 2.5, 1.5)
+
+[node name="WallLeft" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 5, 0)
+use_collision = true
+size = Vector3(1, 10, 20)
+material = SubResource("StandardMaterial3D_wall")
+
+[node name="WallFront" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, -10)
+use_collision = true
+size = Vector3(20, 10, 1)
+material = SubResource("StandardMaterial3D_wall")
+
+[node name="WallBack" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, 10)
+use_collision = true
+size = Vector3(20, 10, 1)
+material = SubResource("StandardMaterial3D_wall")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8, 0)
+light_color = Color(0.8, 1, 1, 1)
+light_energy = 1.0
+shadow_enabled = true
+omni_range = 30.0
+
+[node name="Bathtub" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 1.5, -7)
+use_collision = true
+size = Vector3(4, 3, 6)
+material = SubResource("StandardMaterial3D_porcelain")
+
+[node name="BathtubHole" type="CSGBox3D" parent="Bathtub"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+operation = 2
+size = Vector3(3.5, 2.5, 5.5)
+material = SubResource("StandardMaterial3D_porcelain")
+
+[node name="ToiletBase" type="CSGCylinder3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 1, -8)
+use_collision = true
+radius = 1.0
+height = 2.0
+material = SubResource("StandardMaterial3D_porcelain")
+
+[node name="ToiletTank" type="CSGBox3D" parent="ToiletBase"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, -0.8)
+use_collision = true
+size = Vector3(1.5, 1.5, 1)
+material = SubResource("StandardMaterial3D_porcelain")
